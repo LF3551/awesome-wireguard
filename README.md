@@ -197,6 +197,7 @@ Articles and tutorials that explain how WireGuard and Tailscale work in practice
 - [Our User-Mode WireGuard Year](https://fly.io/blog/our-user-mode-wireguard-year/) - Fly.io engineers look back on a year of running user-mode WireGuard.
 - [Routing Docker Host And Container Traffic Through WireGuard](https://www.linuxserver.io/blog/routing-docker-host-and-container-traffic-through-wireguard) - Route Docker host and container traffic through a WireGuard tunnel.
 - [Routing Specific Docker Containers Through WireGuard VPN with systemd-networkd](https://www.eisfunke.com/article/docker-wireguard-systemd.html) - Route specific Docker containers through a WireGuard VPN using systemd-networkd.
+- [Set up WireGuard with wg-easy from Android](https://mobile-ssh.github.io/docs/cloud-vpn/) - Covers deploying wg-easy on your own server, reaching its admin UI over an SSH tunnel, and importing and verifying a WireGuard profile in Mobile SSH.
 - [SSH and User-mode IP WireGuard](https://fly.io/blog/ssh-and-user-mode-ip-wireguard/) - How Fly.io built SSH access on top of user-mode WireGuard.
 - [Tailscale vs WireGuard](https://www.alekseialeinikov.com/en/blog/topics/security/tailscale-vs-wireguard) - When plain WireGuard is enough, what Tailscale adds on top, and what to run at home or at work.
 - [Tailscale's human-scale networks are still controlled by Google and Microsoft](https://iliana.fyi/blog/tailscale-auth-and-threat-modeling/) - Threat-modeling Tailscale's authentication and its dependence on identity providers.
