@@ -4,6 +4,8 @@ A curated, link-checked list of WireGuard and Tailscale tools: mesh VPNs such as
 
 [![Link check](https://github.com/LF3551/awesome-wireguard/actions/workflows/links.yml/badge.svg)](https://github.com/LF3551/awesome-wireguard/actions/workflows/links.yml)
 
+⭐ If this list saves you time, star it: stars help other people find it. For the maintainer's other lists and new ones, [follow @LF3551](https://github.com/LF3551).
+
 Links are re-checked every week, and projects without a commit for 18 months move to a separate section.
 
 [WireGuard](https://www.wireguard.com/) is a fast, modern VPN protocol built into the Linux kernel since version 5.6. It is a point-to-point tunnel: you create keys and configs yourself. Tools in this list add what plain WireGuard leaves out: web UIs, access control, NAT traversal and mesh networking.
@@ -273,4 +275,4 @@ Open a pull request or an issue; the rules are short and are in the contributing
 
 Contributions are welcome. Read the [contribution guidelines](CONTRIBUTING.md) first. This list continues [cedrickchee/awesome-wireguard](https://github.com/cedrickchee/awesome-wireguard), which is no longer maintained, under the same MIT license.
 
-More lists by the same maintainer: [Awesome GCP](https://github.com/LF3551/awesome-gcp) and [Awesome WebMCP Sites](https://github.com/LF3551/awesome-webmcp-sites). Follow [@LF3551](https://github.com/LF3551) to see new ones.
+More lists by the same maintainer: [Awesome GCP](https://github.com/LF3551/awesome-gcp) and [Awesome WebMCP Sites](https://github.com/LF3551/awesome-webmcp-sites).
