@@ -272,3 +272,5 @@ Open a pull request or an issue; the rules are short and are in the contributing
 ## Contributing
 
 Contributions are welcome. Read the [contribution guidelines](CONTRIBUTING.md) first. This list continues [cedrickchee/awesome-wireguard](https://github.com/cedrickchee/awesome-wireguard), which is no longer maintained, under the same MIT license.
+
+More lists by the same maintainer: [Awesome GCP](https://github.com/LF3551/awesome-gcp) and [Awesome WebMCP Sites](https://github.com/LF3551/awesome-webmcp-sites). Follow [@LF3551](https://github.com/LF3551) to see new ones.
