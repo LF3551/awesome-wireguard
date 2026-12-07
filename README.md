@@ -179,6 +179,7 @@ The protocol outside the Linux kernel: userspace, other operating systems and em
 
 Commercial and free services that use WireGuard.
 
+- [BillingServ](https://www.billingserv.com/use-cases/vpn/) - WireGuard VPN provisioning and management platform with white-label apps and integrated billing.
 - [EasyGuard VPN](https://easyguard.app/) - Consumer VPN service with WireGuard-based apps for Windows, macOS, Android and iOS.
 - [Mullvad](https://github.com/mullvad/mullvadvpn-app) - Open-source VPN client for desktop and mobile; WireGuard is a supported protocol.
 - [Party VPN](https://partyvpn.com) - WireGuard and AmneziaWG VPN paid in cryptocurrency by the connected hour, with a REST API that creates VPNs and returns their configs.
