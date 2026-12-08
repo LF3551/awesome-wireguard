@@ -45,3 +45,4 @@ A dead link, a project that changed its license or was abandoned, or a wrong des
 ## Checks
 
 Pull requests run [awesome-lint](https://github.com/sindresorhus/awesome-lint) and a link checker. You can run the linter locally with `npx awesome-lint`.
+
