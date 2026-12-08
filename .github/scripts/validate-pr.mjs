@@ -2,7 +2,7 @@
 import { appendFileSync, writeFileSync } from 'node:fs';
 
 const ENTRY = /^- \[([^\]]+)\]\((https?:\/\/[^)\s]+)\) - (.+)$/;
-const SKIP_SECTIONS = new Set(['Contents', 'Choosing a tool', 'FAQ', 'Contributing', 'Inactive projects', 'Official resources']);
+const SKIP_SECTIONS = new Set(['Contents', 'Choosing a tool', 'Use the data', 'FAQ', 'Contributing', 'Inactive projects', 'Official resources']);
 const PROMO = /\b(best|#1|number one|ultimate|revolutionary|leading|amazing|fastest|cheapest|coupon|discount|free trial)\b/i;
 const TRACKING = /[?&](utm_[a-z]+|ref|ref_src|aff|affiliate|via|fbclid|gclid)=/i;
 
@@ -72,7 +72,9 @@ export function analyze(base, head, patch) {
   const target = headEntries.find((e) => e.line === added[0]);
   const section = target?.section;
   const allowed = new Set(baseEntries.map((e) => e.section).filter((s) => !SKIP_SECTIONS.has(s)));
-  add(Boolean(section) && allowed.has(section), `Placed in an existing section (${section || 'none'})`);
+  // The section name comes from the pull request: plain characters only in the public report.
+  const shown = String(section || 'none').replace(/[^A-Za-z0-9 ,.'&-]/g, '').slice(0, 60);
+  add(Boolean(section) && allowed.has(section), `Placed in an existing section (${shown})`);
   if (section && allowed.has(section)) {
     const mates = headEntries.filter((e) => e.section === section);
     const pos = mates.indexOf(target);
@@ -82,6 +84,16 @@ export function analyze(base, head, patch) {
   }
   return { checks, entry };
 }
+
+// Offered when an entry passes: a badge for the project's README, linking back to the list.
+export const BADGE_MARKDOWN = '[![Listed in Awesome WireGuard](https://img.shields.io/badge/Listed_in-Awesome_WireGuard-88171a?logo=wireguard&logoColor=white)](https://github.com/LF3551/awesome-wireguard)';
+const THANKS = `Thanks for adding it! If the list is useful to you, a star on the repository helps other people find it, and you can follow [@LF3551](https://github.com/LF3551) for new lists.
+
+Once it is merged, you can show that your project is listed:
+
+\`\`\`markdown
+${BADGE_MARKDOWN}
+\`\`\``;
 
 async function gh(path) {
   const res = await fetch(`https://api.github.com${path}`, {
@@ -132,7 +144,7 @@ async function main() {
   const ok = checks.every((c) => c.ok);
   const rows = checks.map((c) => `| ${c.ok ? 'Pass' : 'Fail'} | ${c.label} |`).join('\n');
   const verdict = ok
-    ? 'All checks passed. This pull request will be merged automatically once the required CI checks are green.'
+    ? `All checks passed. This pull request will be merged automatically once the required CI checks are green.\n\n${THANKS}`
     : 'Some checks need attention, or this entry needs a manual review. Fix the failed rows and push again, or wait for the maintainer.';
   writeFileSync('report.md', `Automated entry check\n\n| Result | Check |\n| --- | --- |\n${rows}\n\n${verdict}\n`);
   appendFileSync(process.env.GITHUB_OUTPUT, `ok=${ok}\n`);
