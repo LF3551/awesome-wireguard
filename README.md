@@ -2,17 +2,18 @@
 
 A curated, link-checked list of WireGuard and Tailscale tools: mesh VPNs such as Tailscale, Headscale, NetBird and Netmaker, self-hosted servers with web UIs, clients, installers, deployment tooling, guides and services.
 
-[![Link check](https://github.com/LF3551/awesome-wireguard/actions/workflows/links.yml/badge.svg)](https://github.com/LF3551/awesome-wireguard/actions/workflows/links.yml)
+![Projects](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Flf3551.github.io%2Fawesome-wireguard%2Fprojects.json&query=%24.count&label=projects&color=88171a) ![GitHub stars of listed projects](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Flf3551.github.io%2Fawesome-wireguard%2Fprojects.json&query=%24.totalStars&label=stars%20of%20listed%20projects&color=88171a) [![Link check](https://github.com/LF3551/awesome-wireguard/actions/workflows/links.yml/badge.svg)](https://github.com/LF3551/awesome-wireguard/actions/workflows/links.yml)
 
 ⭐ If this list saves you time, star it: stars help other people find it. For the maintainer's other lists and new ones, [follow @LF3551](https://github.com/LF3551).
 
-Links are re-checked every week, and projects without a commit for 18 months move to a separate section.
+Links are re-checked every week, and projects without a commit for 18 months move to a separate section. **[Search and sort every project by GitHub stars and recent activity](https://lf3551.github.io/awesome-wireguard/)**, or take the list with its GitHub data as [projects.json](https://lf3551.github.io/awesome-wireguard/projects.json).
 
 [WireGuard](https://www.wireguard.com/) is a fast, modern VPN protocol built into the Linux kernel since version 5.6. It is a point-to-point tunnel: you create keys and configs yourself. Tools in this list add what plain WireGuard leaves out: web UIs, access control, NAT traversal and mesh networking.
 
 ## Contents
 
 - [Choosing a tool](#choosing-a-tool)
+- [Use the data](#use-the-data)
 - [Official resources](#official-resources)
 - [Mesh VPNs built on WireGuard](#mesh-vpns-built-on-wireguard)
 - [Tailscale ecosystem](#tailscale-ecosystem)
@@ -45,6 +46,17 @@ Links are re-checked every week, and projects without a commit for 18 months mov
 | Virtual Ethernet networks                      | ZeroTier                        | Own protocol   | Hosted or self-hosted controllers |
 
 For a deeper comparison of plain WireGuard and Tailscale, see the guides below.
+
+## Use the data
+
+Every week the list is published with live GitHub data for each repository: stars, forks, last commit, language, license and whether it is archived. Build on it, compare projects, or feed it to your tools.
+
+```js
+const { projects } = await (await fetch('https://lf3551.github.io/awesome-wireguard/projects.json')).json();
+const active = projects.filter((p) => p.github && !p.github.archived).sort((a, b) => b.github.stars - a.github.stars);
+```
+
+The searchable list registers a WebMCP tool, `search_projects`, so AI agents in the browser can query it too.
 
 ## Official resources
 
@@ -275,4 +287,4 @@ Open a pull request or an issue; the rules are short and are in the contributing
 
 Contributions are welcome. Read the [contribution guidelines](CONTRIBUTING.md) first. This list continues [cedrickchee/awesome-wireguard](https://github.com/cedrickchee/awesome-wireguard), which is no longer maintained, under the same MIT license.
 
-More lists by the same maintainer: [Awesome GCP](https://github.com/LF3551/awesome-gcp) and [Awesome WebMCP Sites](https://github.com/LF3551/awesome-webmcp-sites).
+More lists by the same maintainer: [Awesome GCP](https://github.com/LF3551/awesome-gcp) and [Awesome WebMCP Sites](https://github.com/LF3551/awesome-webmcp-sites). Maintained by [Aleksei Aleinikov](https://www.alekseialeinikov.com).

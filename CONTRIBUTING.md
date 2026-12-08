@@ -28,6 +28,16 @@ Thanks for helping keep this list useful. Pull requests and issues are both welc
 4. Describe what the project does, not how great it is. No star counts or badges in the line.
 5. If you are the author or work for the vendor, say so in the pull request description.
 
+## Show that your project is listed
+
+Once your project is in the list, you can add this badge to its README:
+
+```markdown
+[![Listed in Awesome WireGuard](https://img.shields.io/badge/Listed_in-Awesome_WireGuard-88171a?logo=wireguard&logoColor=white)](https://github.com/LF3551/awesome-wireguard)
+```
+
+Pull requests that pass the automated check are merged automatically within minutes, and the project appears on the [searchable list](https://lf3551.github.io/awesome-wireguard/).
+
 ## Reporting problems
 
 A dead link, a project that changed its license or was abandoned, or a wrong description: open an issue or send a pull request that fixes it.

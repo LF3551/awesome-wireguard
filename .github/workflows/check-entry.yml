@@ -1,0 +1,120 @@
+name: Entry check
+
+# Checks a pull request that adds a project, after the "Awesome lint" run for its commit, and
+# merges it when every check passes.
+#
+# workflow_run runs this file from the default branch with the base repository's token, like
+# pull_request_target did (GitHub blocks pull_request_target in public repositories by default since
+# December 2026). The pull request's code is never checked out or executed: its README is read as
+# text through the API, in a job with read access only.
+on:
+  workflow_run:
+    workflows: ["Awesome lint"]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: entry-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      number: ${{ steps.pr.outputs.number }}
+      ok: ${{ steps.check.outputs.ok }}
+      report: ${{ steps.report.outputs.report }}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - id: pr
+        name: Find the open, ready pull request whose head is the linted commit
+        run: |
+          number=$(gh pr list --repo "$REPO" --state open --search "$SHA" --json number,headRefOid,isDraft \
+            --jq ".[] | select(.headRefOid == \"$SHA\" and (.isDraft | not)) | .number" | head -n 1)
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "Pull request: ${number:-none}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.pr.outputs.number != ''
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.pr.outputs.number != ''
+        with:
+          node-version: 24
+      - id: check
+        if: steps.pr.outputs.number != ''
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: node .github/scripts/validate-pr.mjs
+      - id: report
+        if: steps.pr.outputs.number != ''
+        run: echo "report=$(base64 -w0 report.md)" >> "$GITHUB_OUTPUT"
+
+  finalize:
+    needs: check
+    if: needs.check.outputs.number != ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ needs.check.outputs.number }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      LINT_RESULT: ${{ github.event.workflow_run.conclusion }}
+      OK: ${{ needs.check.outputs.ok }}
+      REPORT: ${{ needs.check.outputs.report }}
+    steps:
+      - name: Comment the result
+        run: |
+          echo "$REPORT" | base64 -d > report.md
+          gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file report.md --edit-last --create-if-none
+      - id: merge
+        name: Label, and merge the checked commit only
+        run: |
+          current=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json headRefOid --jq .headRefOid)
+          if [ "$current" != "$HEAD_SHA" ]; then
+            echo "A newer commit exists; it will be checked by its own run"
+            exit 0
+          fi
+          gh label create automerge-ready --repo "$REPO" --color 0E8A16 --force
+          gh label create needs-review --repo "$REPO" --color D93F0B --force
+          if [ "$OK" = "true" ] && [ "$LINT_RESULT" = "success" ]; then
+            gh pr edit "$PR_NUMBER" --repo "$REPO" --add-label automerge-ready --remove-label needs-review
+            # Merges once the required checks pass, and only if the head is still this commit.
+            gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash --match-head-commit "$HEAD_SHA"
+            echo "merged=pending" >> "$GITHUB_OUTPUT"
+          else
+            gh pr edit "$PR_NUMBER" --repo "$REPO" --add-label needs-review --remove-label automerge-ready
+            gh pr merge "$PR_NUMBER" --repo "$REPO" --disable-auto || true
+          fi
+      # A merge made with the workflow token starts no other workflow, so the list on GitHub Pages
+      # would wait for the weekly run. Wait for the merge, then start the publication explicitly.
+      - name: Publish the updated list once merged
+        if: steps.merge.outputs.merged == 'pending'
+        run: |
+          for attempt in $(seq 1 40); do
+            state=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json state --jq .state)
+            if [ "$state" = "MERGED" ]; then
+              gh workflow run publish.yml --repo "$REPO" --ref main
+              echo "Merged; publication started"
+              exit 0
+            fi
+            if [ "$state" = "CLOSED" ]; then
+              echo "Closed without a merge"
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "Not merged within 20 minutes; the weekly run will publish it"
