@@ -98,3 +98,9 @@ h2 { margin: 0 0 10px; font-size: 24px; letter-spacing: -0.015em; line-height: 1
 /* A select is as wide as its longest option unless it may shrink (long section names on phones). */
 .field { min-width: 0; max-width: 100%; }
 .field select { max-width: 100%; }
+
+/* Closing call to action, after the list */
+.cta { margin-top: 40px; padding-top: 32px; padding-bottom: 32px; border-top: 1px solid var(--line); text-align: center; }
+.cta h2 { margin: 0 0 6px; font-size: 22px; }
+.cta p { margin: 0 auto 14px; color: var(--soft); max-width: 36em; }
+.cta .actions { justify-content: center; margin-bottom: 0; }
