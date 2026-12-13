@@ -158,6 +158,7 @@ Userspace proxies, control libraries, port forwarders and other building blocks.
 Graphical clients and tray apps.
 
 - [Amnezia Monitor](https://github.com/freeon1989/amnezia-monitor/) - Read-only SSH dashboard for self-hosted AmneziaVPN and AmneziaWG servers, with a Windows app and Android/macOS companions.
+- [Cyber6](https://github.com/6ixbidev/Cyber6-Windows) - Windows client for V2Ray, WireGuard/AmneziaWG and MASQUE with endpoint scanning and Smart Connect.
 - [Trayscale](https://github.com/DeedleFake/trayscale) - Unofficial GTK app for Linux that controls the Tailscale client from the desktop.
 - [TunnlTo/desktop-app](https://github.com/TunnlTo/desktop-app) - Lightweight WireGuard client for Windows built for split tunneling.
 - [wg-fleet](https://github.com/OTFRenji/wg-fleet) - Windows app that manages WireGuard peers across several VPS servers over SSH.
