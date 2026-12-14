@@ -160,6 +160,7 @@ Graphical clients and tray apps.
 - [Amnezia Monitor](https://github.com/freeon1989/amnezia-monitor/) - Read-only SSH dashboard for self-hosted AmneziaVPN and AmneziaWG servers, with a Windows app and Android/macOS companions.
 - [Trayscale](https://github.com/DeedleFake/trayscale) - Unofficial GTK app for Linux that controls the Tailscale client from the desktop.
 - [TunnlTo/desktop-app](https://github.com/TunnlTo/desktop-app) - Lightweight WireGuard client for Windows built for split tunneling.
+- [WG Split VPN](https://github.com/DaniilNadeo/wg-split-vpn) - Windows GUI for WireGuard with per-app split tunneling, multiple profiles and regional domain bypass, built on sing-box.
 - [wg-fleet](https://github.com/OTFRenji/wg-fleet) - Windows app that manages WireGuard peers across several VPS servers over SSH.
 - [WireGuardStatusbar](https://github.com/aequitas/macos-menubar-wireguard) - Menu bar icon for WireGuard and wg-quick on macOS.
 - [WireGUI](https://github.com/henri26mobu/wiregui) - Graphical interface for WireGuard on Linux and macOS.
