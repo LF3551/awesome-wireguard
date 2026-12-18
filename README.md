@@ -77,7 +77,7 @@ Tools that connect many devices into one private network and handle keys, NAT tr
 - [Netmaker](https://github.com/gravitl/netmaker) - Platform that automates WireGuard networks from homelab to enterprise, with a self-hosted server.
 - [svenstaro/wiresmith](https://github.com/svenstaro/wiresmith) - Auto-config WireGuard clients into a mesh.
 - [Tailscale](https://github.com/tailscale/tailscale) - WireGuard-based mesh VPN with a hosted control plane; the client is open source (BSD-3-Clause).
-- [Underpass](https://getunderpass.com/) - Hosted WireGuard mesh VPN with direct connections, relay fallback, access rules, exit nodes and built-in remote desktop, for Windows, macOS, Linux, Android and iOS.
+- [Underpass](https://getunderpass.com/) - Hosted WireGuard mesh VPN with direct connections, relay fallback, access rules, exit nodes and built-in remote desktop, for Windows, macOS and Linux.
 
 ## Tailscale ecosystem
 
