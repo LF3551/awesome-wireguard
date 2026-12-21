@@ -224,6 +224,7 @@ Articles and tutorials that explain how WireGuard and Tailscale work in practice
 - [WireGuard Endpoint Discovery and NAT Traversal using DNS-SD](https://www.jordanwhited.com/posts/wireguard-endpoint-discovery-nat-traversal/) - Endpoint discovery and NAT traversal for WireGuard peers using DNS-SD.
 - [WireGuard Gotchas with Multiple Tunnels](https://casavant.org/2020/10/10/wireguard-fwmark.html) - Pitfalls when running several WireGuard tunnels where one carries the default route.
 - [WireGuard in NetworkManager](https://blogs.gnome.org/thaller/2019/03/15/wireguard-in-networkmanager/) - Linux NetworkManager has WireGuard support.
+- [WireGuard No Handshake: 8 Fixes](https://www.vpnsmith.com/en/blog/wireguard-handshake-troubleshooting-2026) - Diagnoses "handshake did not complete after 5 seconds" and an empty latest handshake in wg show, then walks through firewall, port, NAT, key and MTU fixes in order.
 - [WireGuard VPN Road Warrior Setup](https://emanuelduss.ch/2018/09/29/wireguard-vpn-road-warrior-setup/) - Road warrior setup with split tunnelling.
 - [WireGuard with VRFs](https://margau.net/posts/2024-01-12-wireguard-vrf/) - Using WireGuard together with Linux VRF routing isolation.
 
