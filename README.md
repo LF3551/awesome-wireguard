@@ -148,6 +148,7 @@ Userspace proxies, control libraries, port forwarders and other building blocks.
 - [libtailscale](https://github.com/tailscale/libtailscale) - C library for embedding a Tailscale node in applications written in other languages.
 - [nr-wg-mtu-finder](https://github.com/nitred/nr-wg-mtu-finder) - Finds optimal MTU values for a WireGuard server and peer to maximize transfer speed.
 - [onetun](https://github.com/aramperes/onetun) - User-space WireGuard port forwarder: reach ports on peers without installing WireGuard locally.
+- [Proxy Workbench](https://github.com/DavidVoitenko/proxy-workbench) - Opens a local HTTP and SOCKS5 port from a WireGuard config for one application, without a system tunnel, as part of a desktop proxy checker.
 - [sandialabs/wiretap](https://github.com/sandialabs/wiretap) - Transparent, VPN-like proxy server that tunnels traffic via WireGuard and needs no special privileges.
 - [Tether](https://github.com/viktor-svirsky/tether) - An iOS app that runs a WireGuard server on the iPhone and shares its cellular data with laptops, tablets and routers as the phone's own traffic.
 - [tun2socks](https://github.com/xjasonlyu/tun2socks) - Forwards traffic from a TUN device to a proxy, built on the gVisor TCP/IP stack.
