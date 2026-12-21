@@ -136,6 +136,7 @@ Scripts and generators that write WireGuard configs, set up servers or give you 
 - [PiVPN](https://github.com/pivpn/pivpn) - VPN installer scripts designed for Raspberry Pi.
 - [psyhomb/wireguard-tools](https://github.com/psyhomb/wireguard-tools) - WireGuard helper scripts.
 - [Simple-WG-Config-Generator](https://github.com/ygguser/Simple-WG-Config-Generator) - Web-based generator of WireGuard configuration files.
+- [VPNSmith WireGuard config generator](https://www.vpnsmith.com/en/tools/wireguard-config-generator) - Browser-based generator for a server wg0.conf and up to 250 client .conf files with QR codes, keys created locally in the browser, free and without an account.
 - [vortix](https://github.com/Harry-kp/vortix) - Terminal UI for WireGuard and OpenVPN with multi-tunnel control, telemetry and leak guard.
 - [WireGuard-Manager](https://github.com/complexorganizations/wireguard-manager) - Installer and manager for a self-hosted WireGuard VPN.
 
