@@ -160,6 +160,7 @@ Userspace proxies, control libraries, port forwarders and other building blocks.
 Graphical clients and tray apps.
 
 - [Amnezia Monitor](https://github.com/freeon1989/amnezia-monitor/) - Read-only SSH dashboard for self-hosted AmneziaVPN and AmneziaWG servers, with a Windows app and Android/macOS companions.
+- [Sing-Box Launcher](https://github.com/Leadaxe/singbox-launcher) - Windows and macOS GUI for sing-box with WireGuard and AmneziaWG support.
 - [Trayscale](https://github.com/DeedleFake/trayscale) - Unofficial GTK app for Linux that controls the Tailscale client from the desktop.
 - [TunnlTo/desktop-app](https://github.com/TunnlTo/desktop-app) - Lightweight WireGuard client for Windows built for split tunneling.
 - [WG Split VPN](https://github.com/DaniilNadeo/wg-split-vpn) - Windows GUI for WireGuard with per-app split tunneling, multiple profiles and regional domain bypass, built on sing-box.
