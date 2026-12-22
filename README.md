@@ -88,6 +88,7 @@ Add-ons, dashboards and integrations around Tailscale and its open-source contro
 - [Headplane](https://github.com/tale/headplane) - Feature-complete web UI for Headscale.
 - [Headscale UI](https://github.com/gurucomputing/headscale-ui) - Web frontend for the Headscale coordination server.
 - [ionscale](https://github.com/jsiebens/ionscale) - Lightweight, self-hosted implementation of the Tailscale control server, an alternative to Headscale.
+- [L×Box](https://github.com/Leadaxe/LxBox) - Android client based on a sing-box fork that joins a tailnet alongside WireGuard, AmneziaWG and proxy servers.
 - [tailmux](https://github.com/GrowlyX/tailmux) - Client that joins several Tailscale and Headscale tailnets at the same time and sends each connection to the tailnet that owns it, through a TUN device or a SOCKS5 and HTTP proxy, on macOS, Windows and Linux.
 - [Tailscale Kubernetes operator](https://tailscale.com/kb/1236/kubernetes-operator) - Exposes Kubernetes services to a tailnet and gives cluster workloads access to tailnet devices.
 - [tailscale-mcp](https://github.com/YawLabs/tailscale-mcp) - MCP server for managing a tailnet from AI assistants.
