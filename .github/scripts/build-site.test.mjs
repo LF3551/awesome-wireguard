@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { buildDataset, repoOf } from './build-data.mjs';
 import { compact, datasetJsonLd, esc, renderPage, since, sitemapXml } from './build-site.mjs';
 
@@ -50,6 +52,37 @@ test('renderPage: escaped text, live data, and the page tool', async () => {
   assert.match(html, /updated 7 days ago/);
   assert.match(html, /toolname="search_projects"/);
   assert.match(html, /rel="noopener">Headscale</, 'plain links, no nofollow');
+});
+
+test('agent form submissions use the selected sort order', async () => {
+  const projects = [
+    { name: 'A', github: { stars: 2, pushedAt: '2026-01-01' } },
+    { name: 'B', github: { stars: 3, pushedAt: '2026-01-02' } },
+    { name: 'C', github: { stars: 1, pushedAt: '2026-01-03' } },
+  ];
+  const field = () => ({ addEventListener() {} });
+  const elements = { query: field(), section: field(), sort: field() };
+  let submit;
+  const form = { elements, addEventListener(type, fn) { if (type === 'submit') submit = fn; } };
+  const flat = { querySelector: () => ({}) };
+  const nodes = { search: form, status: {}, flat };
+  runInNewContext(readFileSync(new URL('../../site/app.js', import.meta.url), 'utf8'), {
+    document: { getElementById: (id) => nodes[id], querySelectorAll: () => [] },
+    location: { search: '' }, history: { replaceState() {} }, URLSearchParams, navigator: {},
+    fetch: async () => ({ json: async () => ({ projects }) }),
+  });
+
+  async function names(sort) {
+    elements.sort.value = sort;
+    let response;
+    submit({ agentInvoked: true, preventDefault() {}, respondWith(value) { response = value; } });
+    elements.sort.value = 'stars'; // A later selection must not affect a pending submission.
+    return JSON.parse(await response).map((p) => p.name);
+  }
+
+  assert.deepEqual(await names('stars'), ['B', 'A', 'C']);
+  assert.deepEqual(await names('pushed'), ['C', 'B', 'A']);
+  assert.deepEqual(await names('list'), ['A', 'B', 'C']);
 });
 
 test('helpers', () => {

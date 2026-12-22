@@ -51,7 +51,8 @@
     event.preventDefault();
     apply();
     if (event.agentInvoked && typeof event.respondWith === 'function') {
-      event.respondWith(data.then((d) => JSON.stringify(searchProjects(d, { query: query.value, section: section.value }))));
+      const criteria = { query: query.value, section: section.value, sort: sort.value === 'pushed' ? 'updated' : sort.value };
+      event.respondWith(data.then((d) => JSON.stringify(searchProjects(d, criteria))));
     }
   });
   if (query.value || section.value || sort.value !== 'list') apply();
