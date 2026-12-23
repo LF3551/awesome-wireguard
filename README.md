@@ -153,6 +153,7 @@ Userspace proxies, control libraries, port forwarders and other building blocks.
 - [sandialabs/wiretap](https://github.com/sandialabs/wiretap) - Transparent, VPN-like proxy server that tunnels traffic via WireGuard and needs no special privileges.
 - [Tether](https://github.com/viktor-svirsky/tether) - An iOS app that runs a WireGuard server on the iPhone and shares its cellular data with laptops, tablets and routers as the phone's own traffic.
 - [tun2socks](https://github.com/xjasonlyu/tun2socks) - Forwards traffic from a TUN device to a proxy, built on the gVisor TCP/IP stack.
+- [wireguard-ops-scripts](https://github.com/ricco020/wireguard-ops-scripts) - Two small bash scripts for a self-hosted server: restart a stale tunnel from cron when the last handshake is too old, and add a peer with a QR code in one command.
 - [wireguard-tools](https://github.com/WireGuard/wireguard-tools) - Official command-line tools wg and wg-quick (GitHub mirror).
 - [wireproxy](https://github.com/octeep/wireproxy) - A userspace WireGuard client that connects to a WireGuard peer, and exposes a SOCKS5 proxy.
 
