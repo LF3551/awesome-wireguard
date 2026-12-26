@@ -118,6 +118,7 @@ Run your own WireGuard server and manage peers from a browser.
 - [h44z/wg-portal](https://github.com/h44z/wg-portal) - WireGuard configuration portal with LDAP integration.
 - [wg-easy/wg-easy](https://github.com/wg-easy/wg-easy) - Run a WireGuard VPN server with a web-based admin UI.
 - [WGDashboard](https://github.com/WGDashboard/WGDashboard) - Dashboard for managing WireGuard, written in Python and Vue.js.
+- [wgrest](https://github.com/suquant/wgrest) - REST API and web UI for WireGuard on a Linux server or OpenWrt router, written in Rust, with no database.
 - [WireBuddy](https://github.com/Gill-Bates/wirebuddy) - Self-hosted WireGuard management with DNS filtering, analytics and one-click mobile setup.
 - [Wiresteward](https://github.com/utilitywarehouse/wiresteward) - A WireGuard peer manager with OAuth2 authentication.
 
