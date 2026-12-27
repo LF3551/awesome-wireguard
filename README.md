@@ -73,6 +73,7 @@ Tools that connect many devices into one private network and handle keys, NAT tr
 - [Headscale](https://github.com/juanfont/headscale) - Open-source, self-hosted implementation of the Tailscale control server.
 - [innernet](https://github.com/tonarino/innernet) - Private network system built on WireGuard, similar in goals to Nebula and Tailscale.
 - [Kilo](https://github.com/squat/kilo) - Multi-cloud network overlay built on WireGuard and designed for Kubernetes.
+- [Nardeboon](https://nardeboon.io/) - Hosted WireGuard mesh VPN for Linux, Windows, macOS and Android with device names for SSH and an encrypted relay fallback; not open source.
 - [NetBird](https://github.com/netbirdio/netbird) - Open-source zero-trust networking platform built on WireGuard, self-hostable or cloud.
 - [Netmaker](https://github.com/gravitl/netmaker) - Platform that automates WireGuard networks from homelab to enterprise, with a self-hosted server.
 - [svenstaro/wiresmith](https://github.com/svenstaro/wiresmith) - Auto-config WireGuard clients into a mesh.
