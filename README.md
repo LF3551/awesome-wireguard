@@ -21,7 +21,7 @@ Links are re-checked every week, and projects without a commit for 18 months mov
 - [Self-hosted servers and web UIs](#self-hosted-servers-and-web-uis)
 - [Installers and config generators](#installers-and-config-generators)
 - [Tools and libraries](#tools-and-libraries)
-- [Desktop clients](#desktop-clients)
+- [Desktop and mobile clients](#desktop-and-mobile-clients)
 - [Deployment](#deployment)
 - [Implementations](#implementations)
 - [Services built on WireGuard](#services-built-on-wireguard)
@@ -162,11 +162,12 @@ Userspace proxies, control libraries, port forwarders and other building blocks.
 - [wireguard-tools](https://github.com/WireGuard/wireguard-tools) - Official command-line tools wg and wg-quick (GitHub mirror).
 - [wireproxy](https://github.com/octeep/wireproxy) - A userspace WireGuard client that connects to a WireGuard peer, and exposes a SOCKS5 proxy.
 
-## Desktop clients
+## Desktop and mobile clients
 
-Graphical clients and tray apps.
+Graphical clients and tray apps for desktop and mobile.
 
 - [Amnezia Monitor](https://github.com/freeon1989/amnezia-monitor/) - Read-only SSH dashboard for self-hosted AmneziaVPN and AmneziaWG servers, with a Windows app and Android/macOS companions.
+- [Carbon](https://github.com/sinamp00/Carbon) - Android VPN client for restricted networks that imports WireGuard and AmneziaWG configs alongside other connection engines, with per-app routing.
 - [Caspian-BYOC](https://github.com/Iman/caspian) - Wi-Fi hotspot gateway for Windows, macOS and Linux that sends all connected devices through your own WireGuard or AmneziaWG config, with support for other proxy protocols.
 - [Sing-Box Launcher](https://github.com/Leadaxe/singbox-launcher) - Windows and macOS GUI for sing-box with WireGuard and AmneziaWG support.
 - [Trayscale](https://github.com/DeedleFake/trayscale) - Unofficial GTK app for Linux that controls the Tailscale client from the desktop.

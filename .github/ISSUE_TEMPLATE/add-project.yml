@@ -28,7 +28,7 @@ body:
         - Self-hosted servers and web UIs
         - Installers and config generators
         - Tools and libraries
-        - Desktop clients
+        - Desktop and mobile clients
         - Deployment
         - Implementations
         - Services built on WireGuard
