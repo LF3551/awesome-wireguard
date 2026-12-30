@@ -70,7 +70,7 @@ The searchable list registers a WebMCP tool, `search_projects`, so AI agents in 
 
 Tools that connect many devices into one private network and handle keys, NAT traversal and access rules for you.
 
-- [ento](https://codeberg.org/entowire/ento) - WireGuard-based mesh VPN with a signed, device-verified ledger and self-hosted administration.
+- [ento](https://github.com/entowire/ento) - WireGuard-based mesh VPN with a signed, device-verified ledger and self-hosted administration.
 - [Headscale](https://github.com/juanfont/headscale) - Open-source, self-hosted implementation of the Tailscale control server.
 - [innernet](https://github.com/tonarino/innernet) - Private network system built on WireGuard, similar in goals to Nebula and Tailscale.
 - [Kilo](https://github.com/squat/kilo) - Multi-cloud network overlay built on WireGuard and designed for Kubernetes.
