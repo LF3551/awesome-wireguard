@@ -161,6 +161,7 @@ Userspace proxies, control libraries, port forwarders and other building blocks.
 - [wireguard-ops-scripts](https://github.com/ricco020/wireguard-ops-scripts) - Two small bash scripts for a self-hosted server: restart a stale tunnel from cron when the last handshake is too old, and add a peer with a QR code in one command.
 - [wireguard-tools](https://github.com/WireGuard/wireguard-tools) - Official command-line tools wg and wg-quick (GitHub mirror).
 - [wireproxy](https://github.com/octeep/wireproxy) - A userspace WireGuard client that connects to a WireGuard peer, and exposes a SOCKS5 proxy.
+- [ZoneLock](https://github.com/DsTechLab/zonelock) - Kill switch for Windows and Linux that blocks traffic when a WireGuard tunnel drops and matches the system time zone to the VPN location.
 
 ## Desktop and mobile clients
 
