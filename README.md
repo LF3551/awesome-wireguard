@@ -171,6 +171,7 @@ Graphical clients and tray apps for desktop and mobile.
 - [Amnezia Monitor](https://github.com/freeon1989/amnezia-monitor/) - Read-only SSH dashboard for self-hosted AmneziaVPN and AmneziaWG servers, with a Windows app and Android/macOS companions.
 - [Carbon](https://github.com/sinamp00/Carbon) - Android VPN client for restricted networks that imports WireGuard and AmneziaWG configs alongside other connection engines, with per-app routing.
 - [Caspian-BYOC](https://github.com/Iman/caspian) - Wi-Fi hotspot gateway for Windows, macOS and Linux that sends all connected devices through your own WireGuard or AmneziaWG config, with support for other proxy protocols.
+- [RouteGuard](https://github.com/Anthony-Pan/routeguard-macos) - Menu bar client for macOS that routes selected HTTPS domains through a WireGuard tunnel with independent group switches and an offline policy preview.
 - [Sing-Box Launcher](https://github.com/Leadaxe/singbox-launcher) - Windows and macOS GUI for sing-box with WireGuard and AmneziaWG support.
 - [Trayscale](https://github.com/DeedleFake/trayscale) - Unofficial GTK app for Linux that controls the Tailscale client from the desktop.
 - [TunnlTo/desktop-app](https://github.com/TunnlTo/desktop-app) - Lightweight WireGuard client for Windows built for split tunneling.
